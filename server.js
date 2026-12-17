@@ -2,8 +2,11 @@ import express from "express";
 import cors from "cors";
 import multer from "multer";
 import { createClient } from "@supabase/supabase-js";
+import { installTikTokSandbox } from "./tiktok-sandbox-broker.mjs";
 
 const app = express();
+// Opt-in test OAuth routes only. Keep the existing API unchanged when not configured.
+installTikTokSandbox(app, process.env, express.json({ limit: "4kb" }));
 app.use(cors());
 app.use(express.json());
 

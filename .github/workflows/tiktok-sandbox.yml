@@ -1,0 +1,22 @@
+name: TikTok sandbox OAuth tests
+on:
+  pull_request:
+    paths:
+      - 'tiktok-sandbox-broker.mjs'
+      - 'test/tiktok-sandbox-broker.test.mjs'
+      - 'server.js'
+      - '.github/workflows/tiktok-sandbox.yml'
+  push:
+    branches: ['feature/cut-tiktok-sandbox-broker-*']
+permissions:
+  contents: read
+jobs:
+  sandbox-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check server.js
+      - run: node --test test/tiktok-sandbox-broker.test.mjs

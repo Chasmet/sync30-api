@@ -18,6 +18,7 @@ async function start(h){
     assert.equal(r.code,200);
     const url=new URL(r.body.authorization_url);
     assert.equal(url.host,"www.tiktok.com");assert.equal(url.searchParams.get("scope"),"user.info.basic,video.upload");
+    assert.equal(url.searchParams.get("disable_auto_auth"),"1");
     assert.ok(!JSON.stringify(r.body).includes("not-a-real-secret"));
     return {id:r.body.session_id,state:url.searchParams.get("state")};
 }

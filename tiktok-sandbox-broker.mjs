@@ -91,7 +91,7 @@ export function createTikTokSandboxHandler({sandbox=false,clientKey,clientSecret
             sessions.set(sid,{challenge:body.challenge,state,expires:clock()+TTL,exchanging:false,result:null});
             const url=new URL(AUTH);
             url.search=new URLSearchParams({client_key:clientKey,scope:SCOPE,response_type:"code",
-                redirect_uri:redirectUri,state}).toString();
+                redirect_uri:redirectUri,state,disable_auto_auth:"1"}).toString();
             return reply(res,200,{mode:"sandbox",session_id:sid,authorization_url:url.href});
         }
         const {session_id:id,verifier}=body;
